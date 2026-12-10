@@ -1,0 +1,57 @@
+<div class="register-wrapper">
+  <div class="register-card">
+    
+    <div class="card-header">
+      <h2>Create Patient Account</h2>
+      <p>Join CareSync+ to manage your health</p>
+    </div>
+
+    <form (ngSubmit)="onRegister($event)" #registerForm="ngForm">
+      
+      <div class="input-row">
+        <div class="input-group">
+          <label>First Name</label>
+          <input type="text" [(ngModel)]="registerData.firstName" name="firstName" placeholder="John" required>
+        </div>
+        <div class="input-group">
+          <label>Last Name</label>
+          <input type="text" [(ngModel)]="registerData.lastName" name="lastName" placeholder="Doe" required>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Email Address</label>
+        <input type="email" [(ngModel)]="registerData.email" name="email" placeholder="john.doe@example.com" required>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" [(ngModel)]="registerData.password" name="password" placeholder="Create a secure password" required>
+      </div>
+
+      <div class="input-row">
+        <div class="input-group">
+          <label>Gender</label>
+          <select [(ngModel)]="registerData.gender" name="gender" required>
+            <option value="" disabled selected>Select...</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Phone Number</label>
+          <input type="tel" [(ngModel)]="registerData.phoneNumber" name="phone" placeholder="+1 234 567 8900" required>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Register Account</button>
+    </form>
+
+    <div class="footer-link">
+      <p>Already have an account?</p>
+      <a routerLink="/home">Sign in here</a>
+    </div>
+
+  </div>
+</div>

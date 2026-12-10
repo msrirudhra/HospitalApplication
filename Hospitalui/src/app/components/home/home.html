@@ -1,0 +1,66 @@
+<div class="landing-wrapper">
+  
+  <div class="selection-container" *ngIf="!showLoginForm">
+    
+    <div class="brand-header">
+      <!-- <span class="material-icons logo-icon">local_hospital</span> -->
+      <!-- <h1>CareSync+</h1> -->
+    </div>
+
+    <h2>Identify Yourself</h2>
+    <p class="subtitle">Select your role to access the portal</p>
+
+    <div class="cards-grid">
+      <div class="choice-card" (click)="openLogin('Staff')">
+        <div class="icon-box staff-bg">
+          <span class="material-icons">medical_services</span>
+        </div>
+        <h3>Hospital Staff</h3>
+        <p>Doctors & Admin</p>
+      </div>
+
+      <div class="choice-card" (click)="openLogin('Patient')">
+        <div class="icon-box patient-bg">
+          <span class="material-icons">person</span>
+        </div>
+        <h3>Patient</h3>
+        <p>Records & Booking</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="showLoginForm">
+    <div class="login-card">
+      
+      <button class="back-btn" (click)="closeModal()">✕</button>
+
+      <div class="modal-header">
+        <div class="icon-box mini" [ngClass]="selectedRole === 'Staff' ? 'staff-bg' : 'patient-bg'">
+          <span class="material-icons">{{ selectedRole === 'Staff' ? 'medical_services' : 'person' }}</span>
+        </div>
+        <h3>{{selectedRole}} Login</h3>
+      </div>
+
+      <form (ngSubmit)="onLogin($event)" #loginForm="ngForm">
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" [(ngModel)]="loginData.username" name="user" placeholder="Enter username" required>
+        </div>
+        
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" [(ngModel)]="loginData.password" name="pass" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="submit-btn">Sign In</button>
+      </form>
+
+      <div class="register-section" *ngIf="selectedRole === 'Patient'">
+        <p>New patient?</p>
+        <button class="link-btn" (click)="goToRegister()">Create an account</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

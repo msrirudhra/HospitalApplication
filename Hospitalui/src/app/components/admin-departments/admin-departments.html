@@ -1,0 +1,63 @@
+<div class="admin-container">
+  <div class="header-section">
+    <h2>Manage Hospital Departments</h2>
+    <a routerLink="/admin-dashboard" class="btn-back">← Back to Dashboard</a>
+  </div>
+
+  <div class="split-layout">
+    
+    <!-- LEFT SIDE: The Form -->
+    <div class="card form-card">
+      <h3>{{ isEditing ? 'Edit Department' : 'Add New Department' }}</h3>
+      
+      <form (ngSubmit)="saveDepartment()">
+        <div class="form-group">
+          <label>Department Name</label>
+          <input type="text" name="name" [(ngModel)]="newDepartmentName" placeholder="e.g., Cardiology..." required>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea name="description" [(ngModel)]="newDepartmentDescription" rows="4" placeholder="Brief description..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="!newDepartmentName">
+          {{ isEditing ? 'Update Department' : 'Save Department' }}
+        </button>
+
+        <button type="button" class="btn-cancel" *ngIf="isEditing" (click)="resetForm()">
+          Cancel Edit
+        </button>
+      </form>
+    </div>
+
+    <!-- RIGHT SIDE: The List (Simplified) -->
+    <div class="card list-card">
+      <h3>Current Departments</h3>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Department Name</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let dept of departments">
+            <td class="dept-name">
+              <b>{{ dept.name || dept.Name }}</b>
+            </td>
+            <td class="actions-cell text-right">
+              <button class="btn-icon edit" (click)="editDepartment(dept)">✏️ Edit</button>
+              <button class="btn-icon delete" (click)="deleteDepartment(dept.departmentId || dept.id, dept.name || dept.Name)">🗑️ Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div *ngIf="departments.length === 0" class="empty-state">
+        <p>No departments found. Create one on the left!</p>
+      </div>
+    </div>
+
+  </div>
+</div>

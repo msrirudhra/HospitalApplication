@@ -1,0 +1,29 @@
+<div class="login-card">
+  <h2>Welcome Back</h2>
+  <p>Logging in as: {{ selectedRole }}</p>
+
+  <!-- #loginForm="ngForm" requires FormsModule in the .ts file -->
+  <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+    <div class="input-group">
+      <label for="username">Username</label>
+      <input 
+        type="text" 
+        id="username" 
+        [(ngModel)]="loginData.username" 
+        name="username" 
+        required>
+    </div>
+
+    <div class="input-group">
+      <label for="password">Password</label>
+      <input 
+        type="password" 
+        id="password" 
+        [(ngModel)]="loginData.password" 
+        name="password" 
+        required>
+    </div>
+
+    <button type="submit" [disabled]="!loginForm.form.valid">Sign In</button>
+  </form>
+</div>

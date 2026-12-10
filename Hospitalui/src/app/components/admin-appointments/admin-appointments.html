@@ -1,0 +1,53 @@
+<div class="admin-container">
+  <div class="header-section">
+    <h2>Appointment Management</h2>
+  </div>
+
+  <div class="card list-card">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Patient ID</th>
+          <th>Doctor ID</th>
+          <th>Date & Time</th>
+          <th>Status</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let appt of appointments">
+          <td>#{{ appt.appointmentId }}</td>
+          <td>Patient #{{ appt.patientId }}</td>
+          <td>Doctor #{{ appt.doctorId }}</td>
+          <td>{{ appt.appointmentDate }} | {{ appt.appointmentTime }}</td>
+          <td>
+            <!-- Dynamic badges based on status string from your DB -->
+            <span class="status-badge" [ngClass]="appt.status?.toLowerCase()">
+              {{ appt.status }}
+            </span>
+          </td>
+          <td class="actions-cell text-right">
+            <!-- Show Approve only for Pending requests -->
+            <button *ngIf="appt.status === 'Pending'" 
+                    class="btn-icon approve" 
+                    (click)="updateStatus(appt.appointmentId, 'Approved')">
+              ✅ Approve
+            </button>
+            
+            <!-- Show Cancel only if not already Cancelled -->
+            <button *ngIf="appt.status !== 'Cancelled'" 
+                    class="btn-icon delete" 
+                    (click)="updateStatus(appt.appointmentId, 'Cancelled')">
+              ❌ Cancel
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="appointments.length === 0" class="empty-state">
+      <p>No appointments found in the database.</p>
+    </div>
+  </div>
+</div>

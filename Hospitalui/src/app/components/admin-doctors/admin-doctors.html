@@ -1,0 +1,114 @@
+<div class="dashboard-container">
+  <!-- Header Section -->
+  <div class="header-actions">
+    <div>
+      <h2>Doctor Management</h2>
+      <p>Manage doctors, departments, availability, and experience.</p>
+    </div>
+    <button class="btn-primary" (click)="openAddDoctor()">+ Add Doctor</button>
+  </div>
+
+  <!-- Doctors Table -->
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Specialization</th>
+          <th>Department</th>
+          <th>Experience</th>
+          <th>Timing</th>
+          <th>Available</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let doc of doctors">
+          <td>{{ doc.firstName }} {{ doc.lastName }}</td>
+          <td>{{ doc.specialization }}</td>
+          <td>{{ doc.department }}</td>
+          <td>{{ doc.experience }} yrs</td>
+          <td>{{ doc.availableTiming || '—' }}</td>
+          <td>{{ doc.isAvailable ? 'Yes' : 'No' }}</td>
+          <td class="actions-cell">
+            <button class="btn-edit" (click)="openEditDoctor(doc)">Edit</button>
+            <button class="btn-delete" (click)="deleteDoctor(doc.doctorId)">Delete</button>
+          </td>
+        </tr>
+        <!-- Show this if the database is empty -->
+        <tr *ngIf="doctors.length === 0">
+          <td colspan="7" style="text-align: center; padding: 20px;">No doctors found. Add a new doctor to get started.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Add/Edit Doctor Modal -->
+<div class="modal-overlay" *ngIf="showModal">
+  <div class="modal-content">
+    
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <h3>{{ isEditing ? 'Edit Doctor' : 'Add Doctor' }}</h3>
+      <button class="close-btn" (click)="closeModal()">✕</button>
+    </div>
+
+    <!-- Modal Body (Form) -->
+    <div class="modal-body">
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" class="form-control" [(ngModel)]="currentDoctor.firstName">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" class="form-control" [(ngModel)]="currentDoctor.lastName">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Specialization</label>
+          <input type="text" class="form-control" [(ngModel)]="currentDoctor.specialization">
+        </div>
+        <div class="form-group">
+          <label>Department</label>
+          <input type="text" class="form-control" [(ngModel)]="currentDoctor.department">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Experience (years)</label>
+          <input type="number" class="form-control" [(ngModel)]="currentDoctor.experience">
+        </div>
+        <div class="form-group">
+          <label>Available Timing</label>
+          <input type="text" class="form-control" placeholder="09:00-12:00" [(ngModel)]="currentDoctor.availableTiming">
+        </div>
+      </div>
+
+      <div class="form-row full-width">
+        <div class="form-group">
+          <label>Is Available</label>
+          <select class="form-control" [(ngModel)]="currentDoctor.isAvailable">
+            <option [ngValue]="true">Yes</option>
+            <option [ngValue]="false">No</option>
+          </select>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeModal()">Cancel</button>
+      <button class="btn-primary" (click)="saveDoctor()">
+        {{ isEditing ? 'Update Doctor' : 'Create Doctor' }}
+      </button>
+    </div>
+
+  </div>
+</div>

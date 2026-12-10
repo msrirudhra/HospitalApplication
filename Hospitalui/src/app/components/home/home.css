@@ -1,0 +1,411 @@
+/* =========================
+   GLOBAL LAYOUT
+========================= */
+.landing-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background:
+    radial-gradient(circle at top left, #dbeafe 0%, transparent 30%),
+    radial-gradient(circle at bottom right, #dcfce7 0%, transparent 30%),
+    linear-gradient(135deg, #f8fafc 0%, #eef4ff 100%);
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+.selection-container {
+  width: 100%;
+  max-width: 950px;
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+/* =========================
+   BRAND HEADER
+========================= */
+.brand-header {
+  margin-bottom: 50px;
+}
+
+.logo-icon {
+  font-size: 58px;
+  color: #2563eb;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 6px 12px rgba(37, 99, 235, 0.25));
+}
+
+.brand-header h1 {
+  margin: 0;
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -1px;
+}
+
+.brand-header p {
+  margin-top: 12px;
+  color: #64748b;
+  font-size: 1.05rem;
+}
+
+/* =========================
+   TITLE
+========================= */
+.selection-container h2 {
+  color: #0f172a;
+  font-size: 2rem;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: #64748b;
+  margin-bottom: 40px;
+  font-size: 1.05rem;
+}
+
+/* =========================
+   CARD GRID
+========================= */
+.cards-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* =========================
+   CHOICE CARD
+========================= */
+.choice-card {
+  position: relative;
+  width: 260px;
+  padding: 35px 28px;
+  border-radius: 28px;
+
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+
+  box-shadow:
+    0 10px 30px rgba(15, 23, 42, 0.08),
+    inset 0 1px 1px rgba(255,255,255,0.6);
+
+  cursor: pointer;
+  transition: all 0.35s ease;
+  overflow: hidden;
+}
+
+.choice-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.08),
+    rgba(34, 197, 94, 0.05)
+  );
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.choice-card:hover::before {
+  opacity: 1;
+}
+
+.choice-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow:
+    0 20px 45px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(59, 130, 246, 0.12);
+}
+
+/* =========================
+   ICONS
+========================= */
+.icon-box {
+  width: 82px;
+  height: 82px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px auto;
+  position: relative;
+}
+
+.icon-box .material-icons {
+  font-size: 38px;
+}
+
+.staff-bg {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  color: #2563eb;
+}
+
+.patient-bg {
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  color: #16a34a;
+}
+
+/* =========================
+   CARD TEXT
+========================= */
+.choice-card h3 {
+  margin-bottom: 10px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.choice-card p {
+  color: #64748b;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* =========================
+   MODAL OVERLAY
+========================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.25s ease;
+}
+
+/* =========================
+   LOGIN CARD
+========================= */
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 42px;
+
+  border-radius: 30px;
+
+  background: rgba(255,255,255,0.78);
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255,255,255,0.4);
+
+  box-shadow:
+    0 20px 60px rgba(15, 23, 42, 0.2);
+
+  position: relative;
+  animation: slideUp 0.35s ease;
+}
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+.back-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+
+  border: none;
+  background: #f1f5f9;
+
+  color: #64748b;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.back-btn:hover {
+  background: #e2e8f0;
+  transform: rotate(90deg);
+}
+
+/* =========================
+   MODAL HEADER
+========================= */
+.modal-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.icon-box.mini {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  margin: 0 auto 18px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.7rem;
+  color: #0f172a;
+}
+
+/* =========================
+   FORM
+========================= */
+.input-group {
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #334155;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 15px 16px;
+
+  border-radius: 14px;
+  border: 1px solid #dbe2ea;
+
+  background: rgba(255,255,255,0.9);
+
+  font-size: 1rem;
+  font-family: inherit;
+
+  outline: none;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+}
+
+.input-group input:focus {
+  border-color: #3b82f6;
+  box-shadow:
+    0 0 0 4px rgba(59,130,246,0.12);
+}
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+
+  border: none;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #3b82f6
+  );
+
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  margin-top: 10px;
+
+  box-shadow:
+    0 10px 25px rgba(37, 99, 235, 0.25);
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 16px 35px rgba(37, 99, 235, 0.35);
+}
+
+/* =========================
+   REGISTER SECTION
+========================= */
+.register-section {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.register-section p {
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+
+  color: #2563eb;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.link-btn:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .cards-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .choice-card {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .brand-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .selection-container h2 {
+    font-size: 1.6rem;
+  }
+
+  .login-card {
+    padding: 32px 24px;
+  }
+}

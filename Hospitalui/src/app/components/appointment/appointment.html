@@ -1,0 +1,41 @@
+<div class="booking-container">
+  <div class="booking-card">
+    <div class="header">
+      <h2>Book an Appointment</h2>
+      <p>Schedule a visit. It will be reviewed by administration.</p>
+    </div>
+
+    <form (ngSubmit)="confirmBooking()">
+      <div class="form-group">
+        <label>Select Doctor</label>
+        <select name="doctor" [(ngModel)]="selectedDoctorId" required>
+          <option value="" disabled selected>-- Choose a Doctor --</option>
+          <option *ngFor="let doc of doctors" [value]="doc.doctorId || doc.id">
+            Dr. {{ doc.firstName }} {{ doc.lastName }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Select Date</label>
+        <input type="date" name="date" [(ngModel)]="selectedDate" required>
+      </div>
+
+      <div class="form-group">
+        <label>Select Time Slot</label>
+        <div class="time-grid">
+          <div class="time-slot" *ngFor="let slot of timeSlots" 
+               [class.selected]="selectedTime === slot.start"
+               (click)="selectTimeSlot(slot.start)">
+            {{ slot.start }}
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" routerLink="/patient-dashboard">Cancel</button>
+        <button type="submit" class="btn-submit" [disabled]="!selectedDoctorId || !selectedDate || !selectedTime">Book Appointment</button>
+      </div>
+    </form>
+  </div>
+</div>

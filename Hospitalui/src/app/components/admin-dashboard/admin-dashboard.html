@@ -1,0 +1,117 @@
+<div class="admin-dashboard-container">
+  <div class="header">
+    <h1>Admin Dashboard</h1>
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </div>
+
+  
+  <div class="nav-cards-top">
+    
+    <div class="main-card clickable-card" routerLink="/admin-patients">
+      <div class="card-icon blue-icon">👥</div>
+      <div class="card-info">
+        <h3>Patients</h3>
+        <p>Manage patient records</p>
+      </div>
+    </div>
+
+    
+    <div class="main-card clickable-card" routerLink="/admin-doctors">
+      <div class="card-icon blue-icon">⚕️</div>
+      <div class="card-info">
+        <h3>Doctors</h3>
+        <p>Manage staff & assignments</p>
+      </div>
+    </div>
+
+    <!-- 3. Appointments -->
+    <!-- <div class="main-card clickable-card" routerLink="/admin-appointments">
+      <div class="card-icon blue-icon">📅</div>
+      <div class="card-info">
+        <h3>Appointments</h3>
+        <p>Review & approve bookings</p>
+      </div>
+    </div> -->
+
+    <!-- 4. Departments (Moved inside the same container) -->
+    <div class="main-card clickable-card" routerLink="/admin-departments">
+      <div class="card-icon" style="color: #8b5cf6; background-color: #ede9fe; display: flex; align-items: center; justify-content: center; font-size: 24px; border-radius: 50%; width: 50px; height: 50px;">
+        🏢
+      </div>
+      <div class="card-info">
+        <h3>Departments</h3>
+        <p>Manage hospital </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STATS ROW -->
+  <!-- <div class="stats-row">
+    <div class="stat-box">
+      <p>Total Patients</p>
+      <h2>{{ stats.totalPatients }}</h2>
+    </div>
+    
+    <div class="stat-box">
+      <p>Total Doctors</p>
+      <h2>{{ stats.totalDoctors }}</h2>
+    </div>
+    
+    <div class="stat-box alert-box">
+      <p>Pending Approvals</p>
+      <h2>{{ stats.pendingAppointments }}</h2>
+    </div>
+    
+    <div class="stat-box">
+      <p>Revenue</p>
+      <h2>${{ stats.revenue }}</h2>
+    </div>
+  </div> -->
+
+  <!-- The preview table -->
+<!-- <div class="recent-activity">
+  <div class="activity-header">
+    <h3>Recent Appointment Requests</h3>
+    <button class="btn-view-all" routerLink="/admin-appointments">View Full Module</button>
+  </div> -->
+
+  <!-- Loading state -->
+  <!-- <div *ngIf="isLoading" style="text-align: center; padding: 40px;">
+    <p style="color: #666; font-size: 16px;">Loading appointments...</p>
+  </div> -->
+
+ 
+  <!-- <div *ngIf="!isLoading && recentAppointments.length > 0">
+    <table class="preview-table">
+      <thead>
+        <tr>
+          <th>APPT ID</th>
+          <th>DOCTOR ID</th>
+          <th>DATE / TIME</th>
+          <th>STATUS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let appt of recentAppointments">
+          
+          <td>#{{ appt.appointmentId }}</td>
+          <td>Doc #{{ appt.doctorId }}</td>
+          <td>{{ appt.appointmentDate || appt.appointmentTime || '—' }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="appt.status?.toLowerCase()">
+              {{ appt.status }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div> -->
+
+  <!-- Empty state -->
+  <!-- <div *ngIf="!isLoading && recentAppointments.length === 0" class="empty-state">
+    <p>No recent activity found.</p>
+  </div>
+</div> -->
+  
+</div>

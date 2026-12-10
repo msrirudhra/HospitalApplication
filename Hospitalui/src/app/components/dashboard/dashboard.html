@@ -1,0 +1,33 @@
+<div class="dashboard-container">
+  <div class="header">
+    <h1>Welcome back, {{ patientName }}!</h1>
+    <div class="action-buttons">
+      <button (click)="logout()">Logout</button>
+      <button routerLink="/book-appointment">+ Book Appointment</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Your Scheduled Appointments</h3>
+
+    <div *ngIf="isLoading">
+      <p>Loading your dashboard…</p>
+    </div>
+
+    <div *ngIf="loadError">
+      <p>Unable to load dashboard. Please try again later.</p>
+    </div>
+
+    <div class="appointment-list" *ngIf="!isLoading && !loadError && upcomingAppointments.length > 0">
+      <div class="appointment-item" *ngFor="let appt of upcomingAppointments">
+        <h4>{{ getDoctorName(appt) }}</h4>
+        <p>{{ appt?.appointmentDate || appt?.date }} at {{ appt?.appointmentTime || appt?.time }}</p>
+        <span class="status-badge">{{ appt?.status }}</span>
+      </div>
+    </div>
+
+    <div *ngIf="!isLoading && !loadError && upcomingAppointments.length === 0">
+      <p>No personal appointments found.</p>
+    </div>
+  </div>
+</div>

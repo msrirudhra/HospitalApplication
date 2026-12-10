@@ -1,0 +1,22 @@
+.login-wrapper { display: flex; min-height: 100vh; font-family: 'Inter', sans-serif; background-color: #ffffff; }
+
+.login-banner {
+  flex: 1.2; position: relative; display: flex; align-items: center; justify-content: center; padding: 60px;
+  background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('/hospitalimages.jpg') center/cover no-repeat;
+  background-color: #1e3a8a; 
+}
+.banner-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.1); }
+.banner-text { position: relative; z-index: 1; text-align: center; color: white; text-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+.banner-text h1 { font-size: 4rem; font-weight: 800; margin: 0; }
+.banner-text p { font-size: 1.4rem; opacity: 0.9; margin-top: 10px; }
+
+.login-form-container { flex: 0.8; display: flex; align-items: center; justify-content: center; background-color: #f9fafb; }
+
+.form-card { width: 100%; max-width: 400px; padding: 40px; background: white; border-radius: 30px; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1); }
+.form-header { margin-bottom: 30px; text-align: center; }
+
+.field { margin-bottom: 20px; }
+.field label { display: block; font-weight: 600; margin-bottom: 8px; color: #334155;}
+.field input { width: 100%; padding: 14px; border: 1px solid #e5e7eb; border-radius: 12px; box-sizing: border-box; background: #f8fafc; }
+
+.login-submit { width: 100%; padding: 16px; background: #0f172a; color: white; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; }

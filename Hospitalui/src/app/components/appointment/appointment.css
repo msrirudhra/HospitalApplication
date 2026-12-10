@@ -1,0 +1,246 @@
+/* ========================================
+   MODERN APPOINTMENT BOOKING UI
+======================================== */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ===== Main Container ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, #f8fafc, #eef4ff);
+}
+
+/* ===== Booking Section ===== */
+
+.booking-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+  min-height: 100vh;
+}
+
+/* ===== Booking Card ===== */
+
+.booking-card {
+  width: 100%;
+  max-width: 650px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-radius: 22px;
+  padding: 35px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+  animation: fadeIn 0.4s ease;
+  transition: 0.3s ease;
+}
+
+.booking-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ===== Header ===== */
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h2 {
+  font-size: 30px;
+  color: #0f172a;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.header p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* ===== Form Group ===== */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+/* ===== Labels ===== */
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #334155;
+}
+
+/* ===== Input & Select ===== */
+
+.form-group input,
+.form-group select {
+  padding: 14px;
+  border: 1px solid #dbe3ee;
+  border-radius: 12px;
+  font-size: 14px;
+  background: #f8fafc;
+  transition: 0.3s ease;
+  color: #0f172a;
+}
+
+/* Focus Effect */
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #2563eb;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+}
+
+/* ===== Time Slot Grid ===== */
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+
+/* ===== Time Slot ===== */
+
+.time-slot {
+  padding: 14px;
+  text-align: center;
+  border-radius: 12px;
+  border: 2px solid #2563eb;
+  color: #2563eb;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+/* Hover */
+
+.time-slot:hover {
+  background: #eff6ff;
+  transform: scale(1.03);
+}
+
+/* Selected Slot */
+
+.time-slot.selected {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 8px 16px rgba(37,99,235,0.3);
+}
+
+/* Disabled Slot */
+
+.time-slot.disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  border-color: #e2e8f0;
+  cursor: not-allowed;
+}
+
+/* ===== Action Buttons ===== */
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+/* Common Button Style */
+
+.btn-cancel,
+.btn-submit {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* Cancel Button */
+
+.btn-cancel {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.btn-cancel:hover {
+  background: #e2e8f0;
+}
+
+/* Submit Button */
+
+.btn-submit {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+}
+
+/* Submit Hover */
+
+.btn-submit:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 18px rgba(37,99,235,0.3);
+}
+
+/* Disabled Submit */
+
+.btn-submit:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ===== Animation ===== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 768px) {
+
+  .booking-card {
+    padding: 25px;
+  }
+
+  .header h2 {
+    font-size: 24px;
+  }
+
+  .time-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+}
